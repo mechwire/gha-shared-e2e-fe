@@ -1,27 +1,74 @@
 name: Playwright Tests
 on:
-  push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
+  workflow_call:
+    inputs:
+      env_name:
+        required: true
+        type: string
+      ref:
+        required: true
+        type: string
+    secrets:
+      CLONING_TOKEN:
+        required: true
+
+env:
+  NODE_VERSION: 22.14.0
+  BROWSERS: "firefox"
+
 jobs:
-  test:
-    timeout-minutes: 60
+  playwright:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - name: "Infer $TESTING_PATH, the testing working directory"
+        run: |
+          if [[ $GITHUB_REPOSITORY == "mechwire/gha-shared-e2e-fe" ]]; then
+              echo "TESTING_PATH=." >> $GITHUB_ENV
+          else
+              echo "TESTING_PATH=./gha-shared-e2e-fe" >> $GITHUB_ENV
+          fi
+      - name: "Checkout frontend / e2e-test repo"
+        uses: actions/checkout@v4
+        with:
+          repository: mechwire/gha-shared-e2e-fe
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.CLONING_TOKEN }}
+          path: ${{ env.TESTING_PATH }}
+      # env Setup
+      - name: "Read .env file for project"
+        run: cat .env.$env_name >> $GITHUB_ENV # Not privacy preserving.
+        env:
+          env_name: ${{ inputs.env_name }}
+      # Mostly anned, suggested code from Playwright, with changes denoted in comments, like
+      # - Working Directory added
+      # ... See inline comments
+      - uses: pnpm/action-setup@v4
+        name: Install pnpm
+        with:
+          run_install: false
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
-      - name: Install dependencies
-        run: npm install -g pnpm && pnpm install
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+          # Project-specific cache; we don't want to muddle dependencies on 2 different Node projects
+          cache-dependency-path: ${{ env.TESTING_PATH }}
+      - name: Install project dependencies
+        working-directory: ${{ env.TESTING_PATH }}
+        run: pnpm install
       - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps
+        working-directory: ${{ env.TESTING_PATH }}
+        # ONLY SELECT BROWSERS INSTALLED. We don't want to sit forever on expensive setup if it doesn't matter to us.
+        run: pnpm exec playwright install --with-deps $BROWSERS
       - name: Run Playwright tests
+        working-directory: ${{ env.TESTING_PATH }}
         run: pnpm exec playwright test
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
           path: playwright-report/
-          retention-days: 30
+          retention-days: 1 # Lowered Retention for our testing purposes

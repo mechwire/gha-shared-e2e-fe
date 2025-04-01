@@ -7,7 +7,7 @@ const server = createServer((req, res) => {
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/plain");
 
-  if (process.env.name == "stubbed") {
+  if (process.env.NAME == "stubbed") {
     res.end("Stubbed: Hello my baby, hello my Honey, hello my ragtime gal!");
   } else {
     fetch("http://localhost:3000", {
