@@ -7,7 +7,7 @@ test("basic test", async ({ page }) => {
     page.getByText("Hello my baby, hello my Honey, hello my ragtime gal!"),
   ).toBeVisible();
 
-  if (process.env.name == "stubbed") {
+  if (process.env.NAME == "stubbed") {
     await expect(page.getByText("stubbed")).toBeVisible();
   } else {
     await expect(page.getByText("server")).toBeVisible();

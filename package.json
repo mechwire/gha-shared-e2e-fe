@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "start": "node src/server.js",
+    "start:e2e": "node src/server.js --env-file .env",
+    "test": "echo 'No tests, lol'",
     "test:e2e": "playwright test",
+    "lint": "prettier .",
     "lint:fix": "prettier . --write"
   },
   "keywords": [],

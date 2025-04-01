@@ -1,0 +1,35 @@
+name: "Pull Request Workflow"
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/project-setup
+  lint:
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/project-setup
+      - run: pnpm lint
+  test-basic:
+    needs: [setup]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/project-setup
+      - run: pnpm test
+  test-e2e:
+    needs: [test-basic]
+    if: github.event.pull_request.draft == false # Don't run on Draft PRs
+    uses: ./.github/workflows/playwright.yml
+    with:
+      env_name: stubbed
+      ref: ${{ github.sha }}
+    secrets:
+      CLONING_TOKEN: ${{ secrets.GITHUB_TOKEN }}
