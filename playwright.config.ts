@@ -17,7 +17,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm start:e2e",
+    command: "pnpm start",
     url: "http://127.0.0.1:3001",
     reuseExistingServer: !process.env.CI,
   },

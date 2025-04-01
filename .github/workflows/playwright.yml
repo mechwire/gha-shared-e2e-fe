@@ -17,7 +17,7 @@ env:
   BROWSERS: "firefox"
 
 jobs:
-  test:
+  playwright:
     timeout-minutes: 10
     runs-on: ubuntu-latest
     defaults:
@@ -39,8 +39,8 @@ jobs:
           token: ${{ secrets.CLONING_TOKEN }}
           path: ${{ env.TESTING_PATH }}
       # env Setup
-      - name: "Fetch .env file for project"
-        run: cp .env.$env_name .env
+      - name: "Read .env file for project"
+        run: cat .env.$env_name >> $GITHUB_ENV # Not privacy preserving.
         env:
           env_name: ${{ inputs.env_name }}
       # Mostly anned, suggested code from Playwright, with changes denoted in comments, like
