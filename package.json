@@ -1,0 +1,25 @@
+{
+  "name": "gha-shared-e2e-fe",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test:e2e": "playwright test",
+    "lint:fix": "prettier . --write"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.7.0",
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.13.14",
+    "playwright": "^1.51.1",
+    "prettier": "^3.5.3"
+  },
+  "volta": {
+    "node": "22.14.0",
+    "pnpm": "10.7.0"
+  }
+}
