@@ -51,6 +51,8 @@ jobs:
         name: Install pnpm
         with:
           run_install: false
+          dest: ~/setup-pnpm-playwright
+          package_json_file: ${{ env.TESTING_PATH }}/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
