@@ -8,6 +8,10 @@ on:
       ref:
         required: true
         type: string
+      additional_web_servers_json:
+        required: false
+        type: string
+        default: "[]"
     secrets:
       CLONING_TOKEN:
         required: true
@@ -24,6 +28,9 @@ jobs:
       run:
         shell: bash
     steps:
+      - name: "Checkout backend"
+        if: github.repository != 'mechwire/gha-shared-e2e-fe'
+        uses: actions/checkout@v4
       - name: "Infer $TESTING_PATH, the testing working directory"
         run: |
           if [[ $GITHUB_REPOSITORY == "mechwire/gha-shared-e2e-fe" ]]; then
@@ -69,6 +76,8 @@ jobs:
       - name: Run Playwright tests
         working-directory: ${{ env.TESTING_PATH }}
         run: pnpm exec playwright test
+        env:
+          WEB_SERVERS: ${{ inputs.additional_web_servers_json }}
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
