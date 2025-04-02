@@ -40,6 +40,7 @@ jobs:
           path: ${{ env.TESTING_PATH }}
       # env Setup
       - name: "Read .env file for project"
+        working-directory: ${{ env.TESTING_PATH }}
         run: cat .env.$env_name >> $GITHUB_ENV # Not privacy preserving.
         env:
           env_name: ${{ inputs.env_name }}
