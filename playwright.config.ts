@@ -4,12 +4,15 @@ let allWebServers = [
   {
     command: "pnpm start",
     url: "http://127.0.0.1:3001",
-  }
-]
+  },
+];
 
-if (process.env.WEB_SERVERS !== undefined ) {
-  allWebServers = allWebServers.concat(JSON.parse(process.env.WEB_SERVERS));
+// The server you want to use primarily (FE server) should come last; otherwise, you'll get `ECONNREFUSED`
+if (process.env.WEB_SERVERS !== undefined) {
+  allWebServers = JSON.parse(process.env.WEB_SERVERS).concat(allWebServers);
 }
+
+console.log(allWebServers);
 
 export default defineConfig({
   testDir: "./tests",

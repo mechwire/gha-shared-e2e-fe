@@ -28,6 +28,9 @@ jobs:
       run:
         shell: bash
     steps:
+      - name: "Checkout backend"
+        if: github.repository != 'mechwire/gha-shared-e2e-fe'
+        uses: actions/checkout@v4
       - name: "Infer $TESTING_PATH, the testing working directory"
         run: |
           if [[ $GITHUB_REPOSITORY == "mechwire/gha-shared-e2e-fe" ]]; then
