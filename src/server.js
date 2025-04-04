@@ -10,7 +10,7 @@ const server = createServer((req, res) => {
   if (process.env.NAME == "stubbed") {
     res.end("Stubbed: Hello my baby, hello my Honey, hello my ragtime gal!");
   } else {
-    fetch("http://localhost:3000", {
+    fetch(process.env.BACKEND_HOST, {
       method: "GET",
     })
       .then((response) => {

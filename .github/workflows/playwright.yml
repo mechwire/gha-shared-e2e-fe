@@ -28,6 +28,7 @@ jobs:
       run:
         shell: bash
     steps:
+      #### This is only needed if you're triggering from backend
       - name: "Checkout backend"
         if: github.repository != 'mechwire/gha-shared-e2e-fe'
         uses: actions/checkout@v4
@@ -38,6 +39,7 @@ jobs:
           else
               echo "TESTING_PATH=./gha-shared-e2e-fe" >> $GITHUB_ENV
           fi
+      #### End
       - name: "Checkout frontend / e2e-test repo"
         uses: actions/checkout@v4
         with:
