@@ -31,5 +31,6 @@ jobs:
     with:
       env_name: stubbed
       ref: ${{ github.sha }}
+      test_tags: "@howard.joseph|@emerson.ida"
     secrets:
       CLONING_TOKEN: ${{ secrets.GITHUB_TOKEN }}
