@@ -1,6 +1,6 @@
 # gha-shared-e2e-fe
 
-This is an example repo / GitHub Actions Setup for how to set up Playwright tests from a frontend repo (this repo) to be executed from a backend repo ([mechwire/gha-shared-e2e-fe](github.com/mechwire/gha-shared-e2e-fe)).
+This is an example repo / GitHub Actions Setup for how to set up Playwright tests from a frontend repo (this repo) to be executed from a backend repo ([mechwire/gha-shared-e2e-be](https://github.com/mechwire/gha-shared-e2e-be)).
 
 ## Functionality
 
@@ -17,6 +17,8 @@ This supports...
        - For GitHub actions, a locally-served backend needs its repo to be checked out and its dependencies to be set up.
          - In this project, it only works because both services are Node services and use identical versions. If not, it seems to be the case that you'd need to install Python dependencies, Go dependencies, etc.
          - It is recommended to go with approach 2 where possible (e.g. developer-exclusive environments).
+4. Playwright tests triggered from either the "frontend" or "backend" repo, with either server setup, which filter based on tag
+   - Not all frontend functionality depends on a backend, or the only one backend. These backends should only run tests for the functionality they power.
 
 ## Why?
 
@@ -51,5 +53,3 @@ Otherwise, installing the dependencies for a local backend to support your front
 ## Future Work
 
 - [ ] Redoing the local backend to be in a different GitHub Actions job, to create the pattern of 1 job per backend service.
-- [ ] Proof of Concept for Playwright Tests that use Tags, to support multiple theoretical backends
-  - **Use Case:** Some services depend on multiple backends, each of which serve different functionality in the primary service (the frontend). These should only run tests for the functionality they power.
