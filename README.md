@@ -42,7 +42,7 @@ Otherwise, installing the dependencies for a local backend to support your front
    <img width="675" alt="Screenshot of PAT" src="https://github.com/user-attachments/assets/7faf72ec-0948-4f50-af56-49d36b6fecb3" />
 2. Provision a PAT that can clone the frontend repository (this one). Note the limited permissions to read content in one repository.
    - This is because GitHub Action built-in tokens are scoped to the repo from which they originate.
-    <img width="652" alt="Screenshot of created PAT" src="https://github.com/user-attachments/assets/9ab9a728-a62a-448a-953c-7c9fbd0497c0" />
+     <img width="652" alt="Screenshot of created PAT" src="https://github.com/user-attachments/assets/9ab9a728-a62a-448a-953c-7c9fbd0497c0" />
 3. In the reusable GitHub action, understand that you'll need to clone the frontend repo in your workflow.
    - Mind the path to the frontend repo at each step. It is a subfolder inside the directory where your parent repo is usually cloned.
    - Getting this path wrong will lead to many bugs.
