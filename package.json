@@ -17,7 +17,7 @@
   "devDependencies": {
     "@playwright/test": "^1.51.1",
     "@types/node": "^22.13.14",
-    "playwright": "^1.51.1",
+    "playwright": "^1.55.1",
     "prettier": "^3.5.3"
   },
   "volta": {
